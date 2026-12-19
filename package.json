@@ -1,0 +1,37 @@
+{
+  "name": "wne-engine",
+  "version": "1.0.2",
+  "description": "The World Never Ends browser geometry worker and JavaScript API",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yosun/wne-engine.git"
+  },
+  "homepage": "https://github.com/yosun/wne-engine#readme",
+  "exports": {
+    ".": {
+      "types": "./browser.d.ts",
+      "import": "./browser.js"
+    },
+    "./engine.json": "./engine.json",
+    "./worker.js": "./dist/worker-BIR_Y_e8.js"
+  },
+  "files": [
+    "browser.js",
+    "browser.d.ts",
+    "engine.json",
+    "dist/worker-*.js",
+    "README.md",
+    "API.md",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "test": "node --test test/package.test.mjs && node test/browser.mjs",
+    "test:package": "node --test test/package.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
