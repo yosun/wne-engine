@@ -2,6 +2,8 @@
 
 WNE Engine builds indexed meshes from the WNE Forms recipe language in a browser worker. The package includes the same worker and embedded WebAssembly kernel used by [World Never Ends](https://worldneverends.com). It runs with zero runtime dependencies.
 
+The benchmark report compares geometry download size, Atlas coverage, warm build time, and fidelity against the tested reference pipelines. [Read the benchmark report](benchmarks/README.md)
+
 ## Install
 
 Download `wne-engine-1.0.2.tgz` and `SHA256SUMS` from the [GitHub release](https://github.com/yosun/wne-engine/releases/tag/v1.0.2). Use `shasum -a 256 -c SHA256SUMS --ignore-missing` from the download folder to verify the archive, then install it in a browser project.
