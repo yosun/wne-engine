@@ -2,7 +2,7 @@
 
 **December 19, 2026 · WNE Engine 1.0.2 · World Never Ends Atlas generation 59**
 
-For delivering the existing Atlas in a browser, WNE Engine combines complete recipe coverage with a substantially smaller geometry payload. Its entire worker is **26.7× smaller after gzip** than the previous Sculta WASM file alone. WNE rebuilt **8 of 8** unchanged Atlas libraries, where Bob v0.1.3 rebuilt **3 of 8**. The original WNE migration was also faster on all eight libraries in a paired warm benchmark against the previous Sculta pipeline. [Measured data](results.json)
+For delivering the existing Atlas in a browser, WNE Engine combines complete recipe coverage with a substantially smaller geometry payload. Its entire worker is **26.7× smaller after gzip** than the previous Sculta WASM file alone. WNE rebuilt **8 of 8** unchanged Atlas libraries, where Bob v0.1.3 rebuilt **3 of 8**. The shipped worker returned geometry **2.65× as fast in Chromium and 3.06× as fast in WebKit** as the previous Sculta browser worker across the eight libraries. [Measured data](results.json)
 
 ## 1. Geometry download
 
@@ -28,7 +28,29 @@ Bob’s 22 declaration failures first appeared at lofts (12), Bézier tubes (4),
 
 Bob passed 32 standalone prop exports and 96 analytic checks in the separate native-tool study. Blender 4.1.1 also exported all 32 translated props and supplied editable scenes for the authoring comparison. The study did not run WNE, Bob, and Blender on an equivalent execution and export path. A browser speed ranking against Bob or Blender would require that comparison.
 
-## 3. Warm shape-build timing against Sculta
+## 3. Browser worker latency against Sculta
+
+In warm-cache loopback tests, the shipped WNE 1.0.2 worker returned mesh buffers earlier on **all eight libraries in both browsers**. Each median pools 22 measured calls across two browser launches.
+
+| Declarations | Default worlds | Chromium WNE (ms) | Chromium Sculta (ms) | WebKit WNE (ms) | WebKit Sculta (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 1 | 5.80 | 18.60 | 6.00 | 21.00 |
+| 8 | 1 | 7.55 | 22.15 | 8.00 | 27.00 |
+| 14 | 19 | 8.60 | 34.15 | 8.00 | 39.00 |
+| 18 | 1 | 29.30 | 47.70 | 28.50 | 54.00 |
+| 20 | 1 | 11.70 | 40.20 | 12.00 | 48.00 |
+| 22 | 1 | 16.65 | 41.95 | 18.00 | 48.00 |
+| 44 | 1 | 32.05 | 59.70 | 30.50 | 68.00 |
+| 96 | 1 | 29.65 | 74.25 | 28.50 | 83.50 |
+| **Geometric mean of Sculta time ÷ WNE time** | | **2.65×** | | **3.06×** | |
+
+The timer starts immediately before launching a fresh module worker and stops when the page receives the typed buffers. Both workers used the same Pipe text, launched from the same loopback server, and returned the same shape names and aggregate vertex and triangle counts. The prior worker loads the exact Sculta WASM asset and uses its existing validation, in-memory GLB export, and decoding path. Both tests allow normal browser caching of already requested assets. They cover worker startup and geometry reconstruction, with public network transfer, numeric mesh programs, scene assembly, and rendering outside the timed interval.
+
+The host was an Apple M3 Max. The two runs used Chromium 160.0.8195.19 and WebKit 27.2. Each launch discarded three warm-up rounds and recorded 11 rounds per library. Library and engine order alternated. Individual-run geometric means were 2.65× and 2.65× in Chromium, and 2.97× and 3.14× in WebKit. Each library contributes equally to the pooled ratio. [Complete browser timing samples and artifact hashes](results.json)
+
+<details>
+<summary>Earlier paired Node shape-build benchmark</summary>
+
 
 Sculta took **3.40× as long as the original WNE build** by geometric mean across eight libraries. The range was **2.13× to 9.48×** on individual library medians.
 
@@ -44,6 +66,8 @@ Sculta took **3.40× as long as the original WNE build** by geometric mean acros
 | 96 | 1 | 20.25 | 43.22 | 2.13× |
 
 On the same Apple Silicon host in Node 24.4.1, both paths took identical Pipe text and returned typed mesh buffers. WNE generated these directly. The prior Sculta pipeline compiled to an intermediate GLB in memory and decoded its arrays. The timer includes validation and geometry work through buffer creation and excludes file I/O, mesh programs, worker startup and rendering. Order alternated by round. Three warm-up rounds were followed by 11 measurements per library. The geometric mean weights each library equally. These values describe the original migration prototype. [Per-library samples](results.json)
+
+</details>
 
 ## 4. Fidelity and geometry checks
 
@@ -69,4 +93,4 @@ tar -xOf "$scratch/sculta-3d-0.4.7.tgz" package/wasm/sculta.wasm > "$scratch/scu
 node benchmarks/check.mjs "$scratch/sculta.wasm"
 ```
 
-The compatibility and performance tables summarize archived measurements. The browser package suite reruns geometry and topology probes on the pinned worker. The public kit and delivery index provide the original recipes and variants for expanded replay. [Public kit](https://github.com/ai3d-dev/worldneverends) · [Delivery index](https://github.com/ai3d-dev/worldneverends/blob/ccfc46d4ca1fa7f90485fc7b5f8726fb849f54ff/published/index.json) · [Package CI](https://github.com/yosun/wne-engine/actions)
+The browser timing table uses two fresh replays of the exact shipped worker and the archived former Sculta worker. The remaining comparison tables summarize the recorded migration and release tests. The browser package suite reruns geometry and topology probes on the pinned worker. The public kit and delivery index provide the original recipes and variants for expanded replay. [Public kit](https://github.com/ai3d-dev/worldneverends) · [Delivery index](https://github.com/ai3d-dev/worldneverends/blob/ccfc46d4ca1fa7f90485fc7b5f8726fb849f54ff/published/index.json) · [Package CI](https://github.com/yosun/wne-engine/actions)

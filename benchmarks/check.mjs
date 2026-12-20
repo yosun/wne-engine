@@ -21,10 +21,34 @@ const referencePath = process.argv[2]
 const reference = referencePath ? await measure(referencePath, geometryAssets.sculta047Wasm) : null
 assert.equal(pin.worker.sha256, geometryAssets.wne102Worker.sha256)
 
-const median = values => values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)]
+function median(values) {
+  const sorted = values.toSorted((a, b) => a - b)
+  const middle = Math.floor(sorted.length / 2)
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
+}
+const geometricMean = values => Math.exp(values.reduce((sum, value) => sum + Math.log(value), 0) / values.length)
 const ratio = historicalWarmBuild.libraries.map(row => median(row.scultaSamplesMs) / median(row.wneSamplesMs))
 assert.equal(ratio.length, corpus.libraries)
-const geometricMean = Math.exp(ratio.reduce((sum, value) => sum + Math.log(value), 0) / ratio.length)
+const timing = data.browserWorkerTiming
+assert.equal(timing.files['/wne.js'], pin.worker.sha256)
+assert.equal(timing.files['/assets/sculta-NBQIujV5.wasm'], geometryAssets.sculta047Wasm.sha256)
+const [first, second] = timing.runs
+const browserWorker = first.map(({ browser, version, rows }) => {
+  const repeated = second.find(entry => entry.browser === browser && entry.version === version).rows
+  assert.equal(rows.length, corpus.libraries)
+  assert.equal(repeated.length, rows.length)
+  const ratios = rows.map((row, i) => {
+    const next = repeated[i]
+    assert.equal(next.sha256, row.sha256)
+    for (const run of [row, next]) {
+      assert.deepEqual(run.geometry.wne, run.geometry.sculta)
+      assert.equal(run.wne.length, timing.measuredRounds)
+      assert.equal(run.sculta.length, timing.measuredRounds)
+    }
+    return median([...row.sculta, ...next.sculta]) / median([...row.wne, ...next.wne])
+  })
+  return { browser, librariesFaster: ratios.filter(value => value > 1).length, geometricMean: geometricMean(ratios) }
+})
 const unsupported = Object.values(bob013.failedAt).reduce((sum, value) => sum + value, 0)
 assert.equal(bob013.unchangedDeclarations + unsupported, corpus.definitions)
 assert.equal(corpus.states, wne102Replay.states)
@@ -43,7 +67,8 @@ console.log(JSON.stringify({
   zlib: process.versions.zlib,
   measured: { worker, reference },
   recordedGzipRatio: geometryAssets.sculta047Wasm.gzipBytes / geometryAssets.wne102Worker.gzipBytes,
-  historicalWarmBuild: { fasterLibraries: ratio.filter(value => value > 1).length, geometricMean, min: Math.min(...ratio), max: Math.max(...ratio) },
+  browserWorker,
+  historicalWarmBuild: { fasterLibraries: ratio.filter(value => value > 1).length, geometricMean: geometricMean(ratio), min: Math.min(...ratio), max: Math.max(...ratio) },
   bobUnchangedPercent: 100 * bob013.unchangedDeclarations / corpus.definitions,
   auditedSweepWorstErrorPercent: Math.max(...errors)
 }, null, 2))
