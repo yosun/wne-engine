@@ -31,3 +31,36 @@ test('npm pack includes only the browser distribution', async () => {
     pin.worker.file, 'engine.json', 'package.json'
   ].sort())
 })
+
+test('a timed out session terminates the worker and ignores late messages', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const { createSession } = await import('../browser.js')
+  const workers = []
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'Worker')
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'Worker', original)
+    else delete globalThis.Worker
+  })
+  globalThis.Worker = class {
+    constructor() { workers.push(this) }
+    postMessage() { this.respond = this.onmessage }
+    terminate() { this.stopped = true }
+  }
+  const session = createSession()
+  const document = { version: 2, parts: { post: { type: 'box', size: [1, 1, 1] } } }
+  const timedOut = assert.rejects(session.build(document), { code: 'timeout' })
+  t.mock.timers.tick(11_999)
+  assert(!workers[0].stopped)
+  t.mock.timers.tick(1)
+  await timedOut
+  assert(workers[0].stopped)
+  const pending = session.build(document)
+  assert.equal(workers.length, 2)
+  workers[0].respond({ data: { error: 'late' } })
+  const output = { parts: [], graph: null, stats: { built: ['post'] } }
+  workers[1].respond({ data: output })
+  assert.equal(await pending, output)
+  assert(!workers[1].stopped)
+  session.dispose()
+  assert(workers[1].stopped)
+})

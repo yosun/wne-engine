@@ -18,6 +18,6 @@ cp dist/worker-*.js "$release_dir/"
 )
 ```
 
-Install the tarball in a clean browser project and verify that the emitted worker's SHA-256 still matches the release pin. Push the reviewed commit to GitHub and wait for the package check. Tag that commit with its `vMAJOR.MINOR.PATCH` version. Upload the tarball, the standalone worker file, and `SHA256SUMS` as GitHub Release assets. Download the public assets and verify the sums again.
+Install the tarball in a clean browser project. Exercise a native document, a session edit with an unchanged sibling and a legacy Forms build. Verify that the emitted worker's SHA-256 still matches the release pin. Push the reviewed commit to GitHub and wait for the package check. Tag that commit with its `vMAJOR.MINOR.PATCH` version. Upload the tarball, the standalone worker file, and `SHA256SUMS` as GitHub Release assets. Download the public assets and verify the sums again.
 
 For compatibility testing across existing Atlas revisions, use the application release procedure with the current public recipe kit. A replacement asset gets a new filename and release. The production app rollout and rollback remain separate from GitHub package releases.

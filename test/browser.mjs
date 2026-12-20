@@ -1,3 +1,4 @@
+import { checkV2 } from './v2.mjs'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
@@ -99,9 +100,10 @@ try {
       assert.deepEqual(output.errors, ['input', 'input', 'input'])
       assert.equal(output.aborted, true)
       assert.equal(output.recovered, true)
+      const edit = await checkV2(page)
       assert(requested.has(origin + '/' + worker.file))
       assert([...requested].every(url => url.startsWith(origin + '/')))
-      console.log(name, browser.version(), output)
+      console.log(name, browser.version(), output, { edit })
     } finally {
       await browser.close()
     }

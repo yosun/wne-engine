@@ -1,2 +1,3 @@
 # Preserve the exact deployed worker bytes on every checkout.
 dist/worker-*.js -text
+benchmarks/v1/dist/worker-*.js -text
