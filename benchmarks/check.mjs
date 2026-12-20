@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 
 const data = JSON.parse(await readFile(new URL('./results.json', import.meta.url)))
-const pin = JSON.parse(await readFile(new URL('../engine.json', import.meta.url)))
+const pin = JSON.parse(await readFile(new URL('./v1/engine.json', import.meta.url)))
 const { geometryAssets, corpus, historicalWarmBuild, bob013, twistAccuracy, wne102Replay } = data
 
 async function measure(file, expected) {
@@ -16,7 +16,7 @@ async function measure(file, expected) {
   return { bytes: bytes.length, gzipBytes }
 }
 
-const worker = await measure(new URL('../' + pin.worker.file, import.meta.url), geometryAssets.wne102Worker)
+const worker = await measure(new URL('./v1/' + pin.worker.file, import.meta.url), geometryAssets.wne102Worker)
 const referencePath = process.argv[2]
 const reference = referencePath ? await measure(referencePath, geometryAssets.sculta047Wasm) : null
 assert.equal(pin.worker.sha256, geometryAssets.wne102Worker.sha256)

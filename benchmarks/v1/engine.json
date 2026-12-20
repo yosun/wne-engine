@@ -1,0 +1,10 @@
+{
+  "version": "1.0.2",
+  "profile": "wne-forms-v1",
+  "worker": {
+    "file": "dist/worker-BIR_Y_e8.js",
+    "path": "/assets/worker-BIR_Y_e8.js",
+    "sha256": "0882e550446ef1eb4b3d9cf2d39e7a649915badf10da99c754cf18a347d72a26",
+    "bytes": 63425
+  }
+}

@@ -1,4 +1,6 @@
-# WNE Engine benchmark report
+# WNE Engine 1.0.2 benchmark report
+
+[See the v2 full geometry and edit measurements](v2/README.md) for the current release. This historical report isolates the base libraries.
 
 **December 19, 2026 · WNE Engine 1.0.2 · World Never Ends Atlas generation 59**
 
@@ -12,7 +14,7 @@ For delivering the existing Atlas in a browser, WNE Engine combines complete rec
 | Sculta 0.4.7 WebAssembly module | 1,702,671 | 705,365 |
 | Reduction | **96.27%** | **96.25%** |
 
-Sizes come from exact files, compressed with the same Node 24.4.1 zlib defaults. The Sculta module matched both the pinned npm package and the prior player’s build. The Sculta row excludes its JavaScript loader and worker. These figures quantify geometry delivery. The study did not measure the overall page-load improvement from this reduction. [WNE worker pin](../engine.json) · [Sculta 0.4.7 package](https://registry.npmjs.org/sculta-3d/-/sculta-3d-0.4.7.tgz)
+Sizes come from exact files, compressed with the same Node 24.4.1 zlib defaults. The Sculta module matched both the pinned npm package and the prior player’s build. The Sculta row excludes its JavaScript loader and worker. These figures quantify geometry delivery. The study did not measure the overall page-load improvement from this reduction. [WNE worker pin](v1/engine.json) · [Sculta 0.4.7 package](https://registry.npmjs.org/sculta-3d/-/sculta-3d-0.4.7.tgz)
 
 ## 2. Existing Atlas coverage
 

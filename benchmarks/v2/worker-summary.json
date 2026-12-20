@@ -1,0 +1,177 @@
+{
+  "pins": {
+    "v1": {
+      "name": "worker-BIR_Y_e8.js",
+      "bytes": 63425,
+      "sha256": "0882e550446ef1eb4b3d9cf2d39e7a649915badf10da99c754cf18a347d72a26"
+    },
+    "v2": {
+      "name": "worker-CNQSn6Pt.js",
+      "bytes": 74544,
+      "sha256": "e4f22cb9ef5d40b1c84d167610a069f206484ca0c7724e649f769b28fe262e6b"
+    }
+  },
+  "delivery": "ccfc46d4ca1fa7f90485fc7b5f8726fb849f54ff",
+  "node": "v24.4.1",
+  "cpu": "Apple M3 Max",
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "160.0.8195.19",
+      "defaults": {
+        "n": 26,
+        "wins": 26,
+        "baselineMs": 146.4,
+        "candidateMs": 120.55,
+        "medianSavingsMs": 21.3,
+        "geometricMean": 1.176,
+        "min": 1.07,
+        "max": 1.26
+      },
+      "allVariants": {
+        "n": 8,
+        "wins": 8,
+        "baselineMs": 156,
+        "candidateMs": 2.85,
+        "medianSavingsMs": 132.2,
+        "geometricMean": 22.6666,
+        "min": 3.13,
+        "max": 97.61
+      },
+      "programsChanged": {
+        "n": 3,
+        "wins": 3,
+        "baselineMs": 181.8,
+        "candidateMs": 58.1,
+        "medianSavingsMs": 123.7,
+        "geometricMean": 4.3147,
+        "min": 3.13,
+        "max": 7.84
+      },
+      "geometryUnchanged": {
+        "n": 5,
+        "wins": 5,
+        "baselineMs": 136.3,
+        "candidateMs": 2,
+        "medianSavingsMs": 134.4,
+        "geometricMean": 61.326,
+        "min": 32.83,
+        "max": 97.61
+      },
+      "programs": 375,
+      "variantPrograms": 128,
+      "variantProgramHits": 122,
+      "ticks": {
+        "v1": {
+          "ticks": 1050,
+          "p95Ms": 11.1,
+          "maxMs": 11.7,
+          "over50ms": 0
+        },
+        "v2": {
+          "ticks": 890,
+          "p95Ms": 11.1,
+          "maxMs": 19.8,
+          "over50ms": 0
+        },
+        "full": {
+          "ticks": 355,
+          "p95Ms": 11.1,
+          "maxMs": 11.8,
+          "over50ms": 0
+        },
+        "session": {
+          "ticks": 35,
+          "p95Ms": 11.2,
+          "maxMs": 11.2,
+          "over50ms": 0
+        },
+        "prime": {
+          "ticks": 374,
+          "p95Ms": 11.1,
+          "maxMs": 11.5,
+          "over50ms": 0
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "defaults": {
+        "n": 26,
+        "wins": 20,
+        "baselineMs": 126,
+        "candidateMs": 117.5,
+        "medianSavingsMs": 5,
+        "geometricMean": 1.0439,
+        "min": 0.94,
+        "max": 1.17
+      },
+      "allVariants": {
+        "n": 8,
+        "wins": 8,
+        "baselineMs": 146.5,
+        "candidateMs": 2,
+        "medianSavingsMs": 119,
+        "geometricMean": 31.1669,
+        "min": 3.7,
+        "max": 177
+      },
+      "programsChanged": {
+        "n": 3,
+        "wins": 3,
+        "baselineMs": 170,
+        "candidateMs": 46,
+        "medianSavingsMs": 124,
+        "geometricMean": 4.9973,
+        "min": 3.7,
+        "max": 8.4
+      },
+      "geometryUnchanged": {
+        "n": 5,
+        "wins": 5,
+        "baselineMs": 115,
+        "candidateMs": 1,
+        "medianSavingsMs": 114,
+        "geometricMean": 93.4694,
+        "min": 36.5,
+        "max": 177
+      },
+      "programs": 375,
+      "variantPrograms": 128,
+      "variantProgramHits": 122,
+      "ticks": {
+        "v1": {
+          "ticks": 796,
+          "p95Ms": 13,
+          "maxMs": 15,
+          "over50ms": 0
+        },
+        "v2": {
+          "ticks": 754,
+          "p95Ms": 13,
+          "maxMs": 15,
+          "over50ms": 0
+        },
+        "full": {
+          "ticks": 292,
+          "p95Ms": 13,
+          "maxMs": 15,
+          "over50ms": 0
+        },
+        "session": {
+          "ticks": 27,
+          "p95Ms": 11,
+          "maxMs": 11,
+          "over50ms": 0
+        },
+        "prime": {
+          "ticks": 311,
+          "p95Ms": 13,
+          "maxMs": 15,
+          "over50ms": 0
+        }
+      }
+    }
+  ]
+}
