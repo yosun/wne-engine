@@ -1,6 +1,8 @@
-# WNE v2 browser geometry measurements
+# WNE 2.0.0 browser geometry measurements
 
 20 December 2026 · Generation 59 · Chromium 160.0.8195.19 and WebKit 27.2
+
+This report compares the WNE 1.0.2 and 2.0.0 browser workers. The reproduction uses those exact worker files.
 
 **The strongest measured benefit was incremental editing.** In the three variants changing geometry, the v2 session worker returned complete results 4.31× as fast in Chromium and 5.00× as fast in WebKit as a clean v2 rebuild. Each changed two programs. Across all eight edits the worker reused 122 of 128 program outputs. The five variants with unchanged geometry are counted separately.
 

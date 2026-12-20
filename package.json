@@ -1,6 +1,6 @@
 {
   "name": "wne-engine",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "The World Never Ends browser geometry worker and JavaScript API",
   "private": true,
   "license": "UNLICENSED",
@@ -16,7 +16,7 @@
       "import": "./browser.js"
     },
     "./engine.json": "./engine.json",
-    "./worker.js": "./dist/worker-CNQSn6Pt.js"
+    "./worker.js": "./dist/worker-DY20AhE2.js"
   },
   "files": [
     "browser.js",

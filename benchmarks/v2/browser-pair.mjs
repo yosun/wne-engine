@@ -43,7 +43,7 @@ for(const {coord,head,records,hidden} of JSON.parse(index).sites){
 assert.equal(worlds.length,26)
 assert.equal(variants.length,8)
 const files={v1:new URL('../v1/dist/worker-BIR_Y_e8.js',import.meta.url),
- v2:new URL('../../dist/worker-CNQSn6Pt.js',import.meta.url)}
+ v2:new URL('./dist/worker-CNQSn6Pt.js',import.meta.url)}
 const assets={},pins={}
 for(const [key,file] of Object.entries(files)){
   const bytes=read(file)

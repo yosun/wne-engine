@@ -111,3 +111,70 @@ export async function checkV2(page) {
   assert.deepEqual(result.cancelled, ['AbortError', 'AbortError', 'AbortError', 'runtime'])
   return result.edited
 }
+
+export async function checkCorrectedGeometry(page) {
+  const result = await page.evaluate(async () => {
+    const { build } = await import('/browser.js')
+    const path = [[0, 0, 0], [3, 0, 0], [0, 3, 1], [-1, 1, 4], [0, 0, 3], [0, 0, 0]]
+    const from = 99.999999
+    const to = 100
+    const profile = [[from, from], [to, from], [to, to], [from, to]]
+    const move = [-100, -100, -100]
+    const extrude = profile => ({ type: 'extrude', from, to, profile, move })
+    const loft = profile => ({ type: 'loft', sections: [{ y: from, profile }, { y: to, profile }], move })
+    const { parts: [tube, ...thin] } = await build({ version: 2, parts: {
+      tube: { type: 'tube', radius: 0.1, segments: 8, path },
+      extrusion: extrude(profile),
+      reversedExtrusion: extrude(profile.toReversed()),
+      loft: loft(profile),
+      reversedLoft: loft(profile.toReversed())
+    } })
+
+    // Cut the closing span at its midpoint, perpendicular to the path.
+    // Adjacent spans and the tube's end miters lie outside this section.
+    let clearance = Infinity
+    let outerRadius = 0
+    const radialPoint = index => [
+      tube.position[index * 3], tube.position[index * 3 + 1], tube.position[index * 3 + 2] - 1.5
+    ]
+    for (let i = 0; i < tube.index.length; i += 3) {
+      const corners = Array.from(tube.index.subarray(i, i + 3), radialPoint)
+      const cut = []
+      for (let j = 0; j < 3; j++) {
+        const [ax, ay, az] = corners[j]
+        const [bx, by, bz] = corners[(j + 1) % 3]
+        if (az * bz >= 0) continue
+        const t = az / (az - bz)
+        cut.push([ax + t * (bx - ax), ay + t * (by - ay)])
+      }
+      if (cut.length !== 2 || cut.some(p => Math.hypot(...p) > 0.2)) continue
+      const [[ax, ay], [bx, by]] = cut
+      const dx = bx - ax
+      const dy = by - ay
+      const closest = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy)))
+      clearance = Math.min(clearance, Math.hypot(ax + closest * dx, ay + closest * dy))
+      outerRadius = Math.max(outerRadius, Math.hypot(ax, ay), Math.hypot(bx, by))
+    }
+    return {
+      clearance, outerRadius,
+      thin: thin.map(({ name, position, index }) => ({
+        name, triangles: index.length / 3,
+        bounds: [0, 1, 2].map(axis => {
+          const coords = position.filter((_, i) => i % 3 === axis)
+          return [Math.min(...coords), Math.max(...coords)]
+        })
+      }))
+    }
+  })
+  assert.ok(Math.abs(result.clearance - 0.1 * Math.cos(Math.PI / 8)) < 0.001,
+    'Unexpected tube clearance ' + result.clearance)
+  assert.ok(Math.abs(result.outerRadius - 0.1) < 0.001, 'Unexpected tube radius ' + result.outerRadius)
+  assert.equal(result.thin.length, 4)
+  for (const { name, triangles, bounds } of result.thin) {
+    assert.equal(triangles, 12, name)
+    for (const [min, max] of bounds) {
+      assert.ok(Math.abs(min + 1e-6) < 1e-12 && Math.abs(max) < 1e-12, name + ' bounds')
+    }
+  }
+  return { clearance: result.clearance, outerRadius: result.outerRadius, thinProfiles: result.thin.length }
+}

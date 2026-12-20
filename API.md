@@ -45,7 +45,7 @@ Use names that begin with a letter and contain up to 48 ASCII letters, digits an
 | `tube` | `path`, `radius` | `segments` |
 | `sweep` | `path`, `profile` of local [u,v] points | `twist`, `endScale` |
 
-A path is a list of 2–48 [x,y,z] points, or a curve such as `{ type: 'bezier', points: [[0,0,0],[1,1,0],[2,0,0]], segments: 16 }`. A `nurbs` curve can also specify `degree` 2 or 3. Curves accept 3–48 segments. Tube cross sections accept 6–16 segments. Ordinary radial solids accept 3–32.
+A path is a list of 2–48 [x,y,z] points, or a curve such as `{ type: 'bezier', points: [[0,0,0],[1,1,0],[2,0,0]], segments: 16 }`. A `nurbs` curve can also specify `degree` 2 or 3. Curves accept 3–48 segments. Tube cross sections accept 6–16 segments. Ordinary radial solids accept 3–32. To close a tube, repeat the first point at the end of the path. The worker aligns the rings at the seam by distributing the frame rotation along the loop.
 
 Solids apply optional `scale`, `rotate` and `move` triples in that order. Rotation uses right-handed X, then Y, then Z angles. Choose `smooth` in radians or `flat: true`. Dimensions range from 0.000001 m to 100 m. Each translation component can reach ±100 m, each rotation component ±2π and scale values range from 0.001 to 100. Optional finish fields are `color` as [r,g,b] in [0,1], `uv: true` and `tangents: true`. Tangents imply UVs. The document can request up to eight UV chart sets and 32,768 numeric solid inputs after expansion.
 

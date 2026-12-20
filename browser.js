@@ -1,4 +1,4 @@
-export const workerURL = new URL('./dist/worker-CNQSn6Pt.js', import.meta.url).href
+export const workerURL = new URL('./dist/worker-DY20AhE2.js', import.meta.url).href
 
 export class EngineError extends Error {
   constructor(message, code, options) {
