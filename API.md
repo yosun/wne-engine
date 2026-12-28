@@ -1,5 +1,8 @@
 # Browser API
 
+- **Native v2 documents** describe geometry for a browser application. Pass a `version: 2` object to `build` or `session.build`.
+- **Spiffy recipes** use the Atlas's WNE Forms v1 format. Pass the Pipe text and geometry options to [`buildForms`](#wne-forms-v1). The Atlas player applies the recipe's scene placements, appearance and behavior. [Recipe kit and schema](https://github.com/ai3d-dev/worldneverends)
+
 ## One build
 
 ```js
@@ -105,7 +108,7 @@ import { buildForms } from 'wne-engine'
 const [post] = await buildForms('units("mm")\npost = cyl(100, 600, segs=12)')
 ```
 
-Use `buildForms(source, options?)` for existing Pipe text. This one-shot API returns a parts array or, with `all: true`, the original `{ parts, graph }` result. The session method `session.buildForms(source, options?)` always returns `{ parts, graph, stats }`. Both accept `signal`, `programs`, `seed` and the optional reviewed scene pair `scene` and `sceneHash`. Arbitrary scene programs are rejected.
+Use `buildForms(source, options?)` for Pipe text. To build recipe geometry, pass the exact `forms.pipe` text as `source` and the recipe's `programs` and `seed` as options. This one-shot API returns a parts array or, with `all: true`, `{ parts, graph }`. The session method `session.buildForms(source, options?)` returns `{ parts, graph, stats }`. Both accept `signal` and the optional `scene` and `sceneHash` pair for a reviewed assembly. For a published world, the [kit replay command](https://github.com/ai3d-dev/worldneverends#recover-a-published-revision) reads and verifies the exact Git revision.
 
 Pipe source uses Z-up millimetres and degrees. Coordinates map to Y-up metres as `(x, z, −y) / 1000`. A v1 mesh program already operates in Y-up metres. Vertex order and hard-normal seams can affect programs that read individual vertices. Preserve the original text when replaying a published recipe.
 
@@ -115,6 +118,6 @@ Serve JavaScript over HTTP(S) with a JavaScript MIME type. When bundling, confir
 
 To integrate directly, create `new Worker(workerURL, { type: 'module' })`. Post `{ document }` for v2 or `{ source, programs, seed }` for v1. Add `session: true` to retain geometry for later calls. Issue one job at a time, handle the appropriate success shape or `{ code, error }`, and terminate the worker when done.
 
-Pin the release and worker digest together. The Atlas independently verifies its worker and rehearses rollback against a pinned delivery snapshot. V2 geometry documents are SDK inputs. For Atlas publication follow the [recipe kit](https://github.com/ai3d-dev/worldneverends#create-a-recipe).
+Pin the release and worker digest together. The Atlas independently verifies its worker and rehearses rollback against a pinned delivery snapshot. To create or publish a world, follow the [recipe kit](https://github.com/ai3d-dev/worldneverends#create-a-recipe).
 
 [Active player identity](https://worldneverends.com/api/player)

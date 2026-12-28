@@ -1,10 +1,10 @@
 # WNE Engine 2
 
-Build indexed geometry in a browser worker from a data-only document. Model in Y-up metres, reuse parameterized parts and rebuild just the geometry affected by an edit. Mesh programs can generate an entire model on their own. The package includes the World Never Ends WebAssembly polygon kernel, TypeScript declarations and a compatibility API for WNE Forms v1. It has no runtime dependencies.
+WNE Engine builds the geometry for World Never Ends in your browser. When you open a published Atlas world, the player reads its Spiffy recipe (WNE Forms v1). The engine turns the geometry instructions into mesh buffers in a browser worker, and the player renders them.
 
-[Run the interactive example](https://github.com/yosun/wne-engine/tree/v2.0.1/examples) · [See the 2.0.0 geometry benchmarks](https://github.com/yosun/wne-engine/tree/v2.0.0/benchmarks/v2)
+Use the SDK to build geometry from a native v2 document or replay Forms v1 geometry. An editing session rebuilds the parts affected by a change and reuses the rest. The package includes the WebAssembly polygon kernel and TypeScript declarations. It has no runtime dependencies.
 
-Version 2.0.1 corrects pinching along the closing span of nonplanar tubes. It improves winding checks for small profiles far from the origin and validates loft boundaries after applying their transforms.
+[Try the lamp editor](examples/) · [Browser API](API.md) · [Atlas recipe kit](https://github.com/ai3d-dev/worldneverends)
 
 ## Install
 
@@ -17,7 +17,11 @@ npm install ./wne-engine-2.0.1.tgz
 
 Without a bundler, unpack the archive, serve its `package/` folder over HTTP(S) and import `./package/browser.js` from your page. Serve the worker from the same origin. Keep its path relative to the entry point.
 
+Use the worker pin for the SDK version you install. The Atlas player manifest lists its active and retained workers. [SDK release pin](https://github.com/yosun/wne-engine/blob/v2.0.1/engine.json) · [Atlas player manifest](https://worldneverends.com/api/player) · [Distribution notice](NOTICE.md)
+
 ## Build and edit
+
+This native v2 document creates two pillars from one template. Change the height of the east pillar and the worker reuses the west pillar.
 
 ```js
 import { createSession } from 'wne-engine'
@@ -46,9 +50,14 @@ try {
 }
 ```
 
-For one build, call `await build(geometry)`. Each result includes the complete set of typed mesh buffers for your renderer. Existing `buildForms(source, options)` calls keep their previous return shape and coordinate system. A v2 geometry document is a browser SDK input. Published Atlas worlds retain their own recipe format.
+For a single native build, import `build` and call `await build(geometry)`. Each result includes the complete set of typed mesh buffers for your renderer. For an Atlas recipe, [use `buildForms`](API.md#wne-forms-v1) with its geometry sources. The recipe kit documents publication and replay of complete worlds.
 
-[API, component examples and integration](API.md) · [Worker pin and SHA-256](https://github.com/yosun/wne-engine/blob/v2.0.1/engine.json) · [Recipe kit](https://github.com/ai3d-dev/worldneverends) · [Distribution notice](NOTICE.md)
+## Benchmarks
+
+- **Geometry updates.** WNE Engine 2.0.0 returned geometry 4.31× as fast in Chromium and 5.00× as fast in WebKit for three edits in a warm session compared with clean v2 builds on one Apple M3 Max. The speed ratios are geometric means and the timer stopped when the worker returned the mesh buffers. [Engine measurements and replay](benchmarks/v2/)
+- **Recipe size.** The Cathedral of Living Trees recipe measured 3,744 bytes after Brotli compression, 99.3% smaller than the 570,916-byte optimized static GLB. This comparison measures compressed scene data. [Atlas results and method](https://worldneverends.com/technology#benchmarks)
+
+[Historical 1.0.2 worker measurements](benchmarks/)
 
 ## Verify
 
@@ -61,5 +70,3 @@ npm test
 ```
 
 The tests serve the shipped worker on loopback in Chromium and WebKit. They check dependency invalidation, cached buffer isolation, clean rebuild equivalence, cancellation, recovery, analytic sweep volumes, topology rejection, closed-tube dimensions and translated profile precision.
-
-The [historical benchmark](https://github.com/yosun/wne-engine/tree/88ee54e020a4589de21c183cde6858e3dfb72b7c/benchmarks) measured the 1.0.2 worker rebuilding base shape libraries. Its timings exclude custom mesh programs, incremental edits and rendering.

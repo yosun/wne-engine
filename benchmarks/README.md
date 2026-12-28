@@ -1,10 +1,10 @@
 # WNE Engine 1.0.2 benchmark report
 
-[See the v2 full geometry and edit measurements](v2/README.md) for the current release. This historical report isolates the base libraries.
+[See the 2.0.0 geometry and edit measurements](v2/README.md). This historical report isolates the base libraries.
 
 **December 19, 2026 · WNE Engine 1.0.2 · World Never Ends Atlas generation 59**
 
-For delivering the existing Atlas in a browser, WNE Engine combines complete recipe coverage with a substantially smaller geometry payload. Its entire worker is **26.7× smaller after gzip** than the previous Sculta WASM file alone. WNE rebuilt **8 of 8** unchanged Atlas libraries, where Bob v0.1.3 rebuilt **3 of 8**. The shipped worker returned geometry **2.65× as fast in Chromium and 3.06× as fast in WebKit** as the previous Sculta browser worker across the eight libraries. [Measured data](results.json)
+The WNE 1.0.2 worker with its embedded kernel used **96.25% fewer bytes after gzip** than the standalone Sculta 0.4.7 WASM module. WNE rebuilt **8 of 8** unchanged Atlas libraries, while Bob v0.1.3 rebuilt **3 of 8**. The shipped worker returned geometry **2.65× as fast in Chromium and 3.06× as fast in WebKit** as the previous Sculta browser worker across the eight libraries. [Measured data](results.json)
 
 ## 1. Geometry download
 
@@ -95,4 +95,4 @@ tar -xOf "$scratch/sculta-3d-0.4.7.tgz" package/wasm/sculta.wasm > "$scratch/scu
 node benchmarks/check.mjs "$scratch/sculta.wasm"
 ```
 
-The browser timing table uses two fresh replays of the exact shipped worker and the archived former Sculta worker. The remaining comparison tables summarize the recorded migration and release tests. The browser package suite reruns geometry and topology probes on the pinned worker. The public kit and delivery index provide the original recipes and variants for expanded replay. [Public kit](https://github.com/ai3d-dev/worldneverends) · [Delivery index](https://github.com/ai3d-dev/worldneverends/blob/ccfc46d4ca1fa7f90485fc7b5f8726fb849f54ff/published/index.json) · [Package CI](https://github.com/yosun/wne-engine/actions)
+The browser timing table uses two recorded runs of the shipped WNE 1.0.2 worker and the archived Sculta worker. The check script recalculates results from those samples. The package suite runs geometry and topology probes on the worker pinned by your checkout. The public kit and delivery index provide the original recipes and variants. [Public kit](https://github.com/ai3d-dev/worldneverends) · [Delivery index](https://github.com/ai3d-dev/worldneverends/blob/ccfc46d4ca1fa7f90485fc7b5f8726fb849f54ff/published/index.json) · [Package CI](https://github.com/yosun/wne-engine/actions)

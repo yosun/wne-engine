@@ -1,6 +1,6 @@
 # Releasing the browser package
 
-Pick a deployed engine release and confirm the active worker's path and SHA-256. Compare the downloaded bytes with the reviewed application build and the trusted public kit pin. Keep the worker file under `dist/` byte for byte. Update `engine.json`, `package.json`, the lockfile, the browser entry point, and the version in the installation instructions. Preserve old Git tags and their assets.
+Pick a deployed engine release and read the worker path and SHA-256 from the [player manifest](https://worldneverends.com/api/player). Compare the downloaded bytes with the reviewed application build. Record the public kit's independent worker pin for the compatibility run. Copy the selected worker into `dist/` byte for byte. Update `engine.json`, `package.json`, the lockfile, the browser entry point, and the version in the installation instructions. Preserve old Git tags and their assets.
 
 From a clean checkout, verify the release and create the upload files in a fresh directory.
 
@@ -10,7 +10,8 @@ npx playwright install chromium webkit
 npm test
 release_dir="$(mktemp -d)"
 npm pack --ignore-scripts --pack-destination "$release_dir"
-cp dist/worker-*.js "$release_dir/"
+worker_file="$(node -p "require('./engine.json').worker.file")"
+cp "$worker_file" "$release_dir/"
 (
   cd "$release_dir"
   shasum -a 256 ./*.tgz ./worker-*.js | sed 's#  \./#  #' > SHA256SUMS
