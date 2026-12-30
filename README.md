@@ -1,6 +1,6 @@
 # WNE Engine 2
 
-WNE Engine builds 3D geometry in your browser. **Spiffy** is the text format for world recipes. A **recipe** tells the World Never Ends player what to build and where to put it. When you open a world, the engine turns the geometry instructions into meshes. The player arranges the meshes and renders the scene.
+WNE Engine builds 3D geometry in your browser. The **WNE Recipe Format** lets you or your AI describe a world in editable text. When you open a world, the engine turns the recipe’s geometry instructions into meshes. The World Never Ends player places the meshes and renders the scene.
 
 The SDK accepts native v2 geometry documents and provides the [WNE Forms v1 interface](API.md#wne-forms-v1) for recipe geometry. An editing session rebuilds the parts affected by a change and reuses the rest. The package includes the WebAssembly polygon kernel and TypeScript declarations. It has no runtime dependencies.
 

@@ -1,7 +1,7 @@
 # Browser API
 
 - **Native v2 documents** describe geometry for a browser application. Pass a `version: 2` object to `build` or `session.build`.
-- **World recipes** describe a whole world in the Spiffy text format. Pass the recipe’s Pipe text and geometry options to [`buildForms`](#wne-forms-v1). The Atlas player places the meshes, applies materials and behavior, and renders the world. [Recipe kit and schema](https://github.com/ai3d-dev/worldneverends)
+- **World recipes** use the WNE Recipe Format to describe an interactive 3D world. Pass the recipe’s Pipe text and geometry options to [`buildForms`](#wne-forms-v1). The Atlas player places the meshes, applies materials and behavior, and renders the world. [Recipe kit and schema](https://github.com/ai3d-dev/worldneverends)
 
 ## One build
 
@@ -102,7 +102,7 @@ Pass an `AbortSignal` through `{ signal }`. An abort rejects with the signal's r
 
 ## WNE Forms v1
 
-WNE Forms v1 is the geometry interface for new Spiffy recipes. In `world.json`, `"engine": "wne-forms-v1"` names that interface and `"version": 1` identifies the recipe version. Keep the original engine identifier when replaying older recipes.
+WNE Forms v1 is the geometry interface for new world recipes. In `world.json`, `"engine": "wne-forms-v1"` names that interface and `"version": 1` identifies the recipe format version. Keep the original engine identifier when replaying older recipes.
 
 ```js
 import { buildForms } from 'wne-engine'
