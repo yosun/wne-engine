@@ -1,7 +1,7 @@
 # Browser API
 
 - **Native v2 documents** describe geometry for a browser application. Pass a `version: 2` object to `build` or `session.build`.
-- **Spiffy recipes** use the Atlas's WNE Forms v1 format. Pass the Pipe text and geometry options to [`buildForms`](#wne-forms-v1). The Atlas player applies the recipe's scene placements, appearance and behavior. [Recipe kit and schema](https://github.com/ai3d-dev/worldneverends)
+- **World recipes** describe a whole world in the Spiffy text format. Pass the recipe’s Pipe text and geometry options to [`buildForms`](#wne-forms-v1). The Atlas player places the meshes, applies materials and behavior, and renders the world. [Recipe kit and schema](https://github.com/ai3d-dev/worldneverends)
 
 ## One build
 
@@ -101,6 +101,8 @@ Pass an `AbortSignal` through `{ signal }`. An abort rejects with the signal's r
 `EngineError.code` is `input` for rejected data, `runtime` for a worker or engine failure, and `timeout` at the 12-second deadline. Rejected inputs preserve the previous cache. Cancellation, timeout and runtime errors terminate the worker. The next request starts fresh.
 
 ## WNE Forms v1
+
+WNE Forms v1 is the geometry interface for new Spiffy recipes. In `world.json`, `"engine": "wne-forms-v1"` names that interface and `"version": 1` identifies the recipe version. Keep the original engine identifier when replaying older recipes.
 
 ```js
 import { buildForms } from 'wne-engine'
