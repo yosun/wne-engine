@@ -1,13 +1,13 @@
 # Fold 01
 
-Adjust a table lamp from 38 to 60 cm. The WNE Engine worker rebuilds the stem and Three.js redraws the lamp. Use the height slider or arrow keys to watch the build and reuse counters. Orbit to inspect the pleats or toggle the light.
+[Open the live editor](https://yosun.github.io/wne-engine/examples/) in a WebGL 2 browser. Adjust a table lamp from 38 to 60 cm. The WNE Engine worker rebuilds the stem and Three.js redraws the lamp. Use the height slider or arrow keys to watch the build and reuse counters. Orbit to inspect the pleats or toggle the light.
 
 ## Run locally
 
 Use a scratch checkout with Node.js, npm and Python 3. From the repository root run the following commands.
 
 ```sh
-npm install --ignore-scripts --prefix examples --no-save --package-lock=false three@0.187.0
+npm ci --ignore-scripts --prefix examples
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
@@ -22,3 +22,7 @@ Each new height changes one part, the brass stem. The session reuses the other 1
 The renderer uses soft procedural gradients for the ground shadow and light pool.
 
 [Native geometry documents and editing sessions](../API.md) · [Engine benchmarks](../benchmarks/v2/)
+
+## Hosting
+
+After the browser checks pass on main, GitHub Actions publishes this example to GitHub Pages. To check the same build locally, start with a fresh checkout, install the root and example dependencies and Playwright Chromium, then run `node examples/site.mjs && node test/lamp.mjs`. The build expects a new `_site/` directory so a previous build cannot leave extra files in the upload.
