@@ -2,6 +2,8 @@
 
 [Open the live editor](https://yosun.github.io/wne-engine/examples/) in a WebGL 2 browser. Adjust a table lamp from 38 to 60 cm. The WNE Engine worker rebuilds the stem and Three.js redraws the lamp. Use the height slider or arrow keys to watch the build and reuse counters. Orbit to inspect the pleats or toggle the light.
 
+[![Fold 01 at 49 cm with one part rebuilt and 14 reused.](fold-01.jpg)](https://yosun.github.io/wne-engine/examples/)
+
 ## Run locally
 
 Use a scratch checkout with Node.js, npm and Python 3. From the repository root run the following commands.

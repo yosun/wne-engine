@@ -4,13 +4,21 @@
 [![Check package](https://github.com/yosun/wne-engine/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/yosun/wne-engine/actions/workflows/check.yml)
 [![Tested in Chromium and WebKit](https://img.shields.io/badge/tested-Chromium%20%2B%20WebKit-245541)](#verify)
 
-**Build 3D geometry from editable text in the browser.** The `wne-engine` SDK powers [World Never Ends](https://worldneverends.com/). You or your AI describe shapes in a world recipe. A browser worker turns those instructions into meshes using WebAssembly. When you edit a shape, the engine rebuilds the affected parts and reuses the rest.
+**Build 3D worlds from editable text in the browser.** The `wne-engine` SDK turns geometry instructions into meshes in a WebAssembly-powered worker. The [World Never Ends](https://worldneverends.com/) player places those meshes, lights the scene and runs the world’s scripts.
 
-**[Try the live lamp editor](https://yosun.github.io/wne-engine/examples/)** · [Browser API](API.md) · [Technology](https://worldneverends.com/technology#engine) · [Developer portal](https://dev.worldneverends.com/) · [Explore the Atlas](https://worldneverends.com/atlas)
+**[Watch the Ferry Building fireworks](https://worldneverends.com/san-francisco/fireworks?v=2)** · [Browser API](API.md) · [Technology](https://worldneverends.com/technology#engine) · [Developer portal](https://dev.worldneverends.com/) · [Explore the Atlas](https://worldneverends.com/atlas)
 
-[![Fold 01 lamp editor at 49 cm. The brass stem was rebuilt and 14 parts were reused. Open the live editor.](examples/fold-01.jpg)](https://yosun.github.io/wne-engine/examples/)
+[![Green and gold fireworks above the Ferry Building and downtown San Francisco, reflected in the bay. Open the live v2 show.](examples/ferry-building/skyline.jpg)](https://worldneverends.com/san-francisco/fireworks?v=2)
 
-Raise the lamp from 48 to 49 cm. The worker rebuilds the brass stem and reuses the other 14 parts, including the 72-pleat shade. Three.js moves the shade into place. [See the model](examples/lamp.js) · [Run locally](examples/)
+**San Francisco Ferry Building · Fireworks v2** — The waterfront recipe uses 16 mesh programs and 20,426 placements. One program builds all four clock faces. Another supplies the 51 date palms along the Embarcadero. Open any view below to explore the same world.
+
+<a href="https://worldneverends.com/san-francisco/fireworks?v=2#Crown"><img width="32%" src="examples/ferry-building/lantern.jpg" alt="See the show from above the Ferry Building"></a>
+<a href="https://worldneverends.com/san-francisco/fireworks?v=2#Side"><img width="32%" src="examples/ferry-building/clock.jpg" alt="Inspect the illuminated clock faces"></a>
+<a href="https://worldneverends.com/san-francisco/fireworks?v=2#Garden"><img width="32%" src="examples/ferry-building/palms.jpg" alt="Explore the palm canopy beside the arcade"></a>
+
+Choose **Direct show → Script** to inspect the [firework commands](https://github.com/ai3d-dev/worldneverends/blob/main/SCRIPTS.md#launch-fireworks) behind the 42 launches. Move a cue on the timeline, then switch from **Skyline** to **Clock tower** to watch it from the other side.
+
+The player renders the scene with WebGL 2. On supported hardware, WebGPU computes the wind that moves the palms and flags. The CPU handles wind on other devices.
 
 ## Benchmarks
 
@@ -50,6 +58,8 @@ shasum -a 256 -c SHA256SUMS --ignore-missing && npm install ./wne-engine-2.0.1.t
 **License.** WNE Engine is proprietary. This release grants no open-source license. Contact the owner about redistribution rights. [Distribution notice](NOTICE.md)
 
 ## Build and edit
+
+[Try the lamp editor](https://yosun.github.io/wne-engine/examples/) to see how a session handles an edit. Raise the lamp from 48 to 49 cm. The worker rebuilds the stem and reuses the other 14 parts. [See the model](examples/lamp.js) · [Run locally](examples/)
 
 Run this code in a browser module. It creates two pillars from one template, then raises the east pillar from three to four metres. The worker reuses the west pillar.
 
