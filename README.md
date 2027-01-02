@@ -1,27 +1,57 @@
 # WNE Engine 2
 
-WNE Engine builds 3D geometry in your browser. The **WNE Recipe Format** lets you or your AI describe a world in editable text. When you open a world, the engine turns the recipe’s geometry instructions into meshes. The World Never Ends player places the meshes and renders the scene.
+[![Latest SDK release](https://img.shields.io/github/v/release/yosun/wne-engine?label=SDK)](https://github.com/yosun/wne-engine/releases/latest)
+[![Check package](https://github.com/yosun/wne-engine/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/yosun/wne-engine/actions/workflows/check.yml)
+[![Tested in Chromium and WebKit](https://img.shields.io/badge/tested-Chromium%20%2B%20WebKit-245541)](#verify)
 
-The SDK accepts native v2 geometry documents and provides the [WNE Forms v1 interface](API.md#wne-forms-v1) for recipe geometry. An editing session rebuilds the parts affected by a change and reuses the rest. The package includes the WebAssembly polygon kernel and TypeScript declarations. It has no runtime dependencies.
+**Build 3D geometry from editable text in the browser.** The `wne-engine` SDK powers [World Never Ends](https://worldneverends.com/). You or your AI describe shapes in a world recipe. A browser worker turns those instructions into meshes using WebAssembly. When you edit a shape, the engine rebuilds the affected parts and reuses the rest.
 
-[Try the lamp editor](examples/) · [Browser API](API.md) · [Atlas recipe kit](https://github.com/ai3d-dev/worldneverends)
+**[Try the live lamp editor](https://yosun.github.io/wne-engine/examples/)** · [Browser API](API.md) · [Technology](https://worldneverends.com/technology#engine) · [Developer portal](https://dev.worldneverends.com/) · [Explore the Atlas](https://worldneverends.com/atlas)
+
+[![Fold 01 lamp editor at 49 cm. The brass stem was rebuilt and 14 parts were reused. Open the live editor.](examples/fold-01.jpg)](https://yosun.github.io/wne-engine/examples/)
+
+Raise the lamp from 48 to 49 cm. The worker rebuilds the brass stem and reuses the other 14 parts, including the 72-pleat shade. Three.js moves the shade into place. [See the model](examples/lamp.js) · [Run locally](examples/)
+
+## Benchmarks
+
+| What changed | Measured result | Comparison |
+| --- | --- | --- |
+| [Geometry update time](benchmarks/v2/) | **4.31×** as fast in Chromium and **5.00×** in WebKit | A warm WNE Engine 2.0.0 session versus a clean v2 rebuild. Geometric means across three edits that changed geometry on one Apple M3 Max. Timing ends when the worker returns the mesh buffers. |
+| [Scene file size](https://github.com/ai3d-dev/worldneverends/blob/main/docs/benchmarks.md) | **90.2%** median reduction | Recipes were smaller than optimized static GLBs in **79 of 80** worlds in the December 26, 2026 Atlas snapshot. Both formats used Brotli compression. The comparison excludes the shared player and engine. |
+
+[The Cathedral of Living Trees](https://worldneverends.com/go/-2,2?rev=48a96afe747df7c1a00c5b30314b37591a6c5d6e) had the largest reduction, **99.3%** (3,744 bytes versus 570,916). [Compare the worlds](https://worldneverends.com/technology#benchmarks) · [Historical worker measurements](benchmarks/)
+
+## From text to a scene
+
+```mermaid
+flowchart LR
+  A[Native v2 document] -->|build| W["WNE Engine · WebAssembly worker"]
+  B[Recipe geometry] -->|buildForms| W
+  W --> M[Typed mesh buffers] --> R[Your renderer]
+```
+
+- **Building your own model?** Use a [native v2 document](API.md#geometry-document) to define solids, reusable components and mesh programs. Your renderer supplies materials, lighting and the camera.
+- **Working with a world recipe?** The [WNE Recipe Format](https://github.com/ai3d-dev/worldneverends) describes the full world. Pass its Pipe text, programs and seed to the WNE Forms v1 interface [`buildForms`](API.md#wne-forms-v1) for geometry. To embed a complete published world with the World Never Ends player, use the [player quickstart](https://dev.worldneverends.com/#quickstart).
 
 ## Install
 
-Download `wne-engine-2.0.1.tgz` and `SHA256SUMS` from the [GitHub release](https://github.com/yosun/wne-engine/releases/tag/v2.0.1). In the download folder, verify the archive and install it into a browser project.
+The browser SDK includes the WebAssembly polygon kernel and TypeScript declarations. It has **no runtime dependencies**. Three.js is a dependency of the lamp example only.
+
+Download [`wne-engine-2.0.1.tgz`](https://github.com/yosun/wne-engine/releases/download/v2.0.1/wne-engine-2.0.1.tgz) and [`SHA256SUMS`](https://github.com/yosun/wne-engine/releases/download/v2.0.1/SHA256SUMS) into your browser project. From that directory, verify the archive and install it.
 
 ```sh
-shasum -a 256 -c SHA256SUMS --ignore-missing
-npm install ./wne-engine-2.0.1.tgz
+shasum -a 256 -c SHA256SUMS --ignore-missing && npm install ./wne-engine-2.0.1.tgz
 ```
 
-Without a bundler, unpack the archive, serve its `package/` folder over HTTP(S) and import `./package/browser.js` from your page. Serve the worker from the same origin. Keep its path relative to the entry point.
+**Without a bundler**, unpack the archive next to your HTML file. Serve the directory over HTTP(S) and replace `'wne-engine'` in the example with `'./package/browser.js'`. Keep `package/dist/` intact and serve the worker from the same origin. [Hosting and content security policy](API.md#hosting-and-pins)
 
-Use the worker pin for the SDK version you install. The Atlas player manifest lists its active and retained workers. [SDK release pin](https://github.com/yosun/wne-engine/blob/v2.0.1/engine.json) · [Atlas player manifest](https://worldneverends.com/api/player) · [Distribution notice](NOTICE.md)
+**Worker versions.** Use the worker bundled with your SDK. The [v2.0.1 manifest](https://github.com/yosun/wne-engine/blob/v2.0.1/engine.json) pins `worker-DY20AhE2.js` by SHA-256. The Atlas player updates independently and lists this build among its [retained workers](https://worldneverends.com/api/player).
+
+**License.** WNE Engine is proprietary. This release grants no open-source license. Contact the owner about redistribution rights. [Distribution notice](NOTICE.md)
 
 ## Build and edit
 
-This native v2 document creates two pillars from one template. Change the height of the east pillar and the worker reuses the west pillar.
+Run this code in a browser module. It creates two pillars from one template, then raises the east pillar from three to four metres. The worker reuses the west pillar.
 
 ```js
 import { createSession } from 'wne-engine'
@@ -50,14 +80,7 @@ try {
 }
 ```
 
-For a single native build, import `build` and call `await build(geometry)`. Each result includes the complete set of typed mesh buffers for your renderer. For an Atlas recipe, [use `buildForms`](API.md#wne-forms-v1) with its geometry sources. The recipe kit documents publication and replay of complete worlds.
-
-## Benchmarks
-
-- **Geometry updates.** WNE Engine 2.0.0 returned geometry 4.31× as fast in Chromium and 5.00× as fast in WebKit for three edits in a warm session compared with clean v2 builds on one Apple M3 Max. The speed ratios are geometric means and the timer stopped when the worker returned the mesh buffers. [Engine measurements and replay](benchmarks/v2/)
-- **Recipe size.** The Cathedral of Living Trees recipe measured 3,744 bytes after Brotli compression, 99.3% smaller than the 570,916-byte optimized static GLB. This comparison measures compressed scene data. [Atlas results and method](https://worldneverends.com/technology#benchmarks)
-
-[Historical 1.0.2 worker measurements](benchmarks/)
+For a single build, import `build` and call `await build(geometry)`. Both APIs return a complete set of mesh buffers, including the parts a session reused.
 
 ## Verify
 
